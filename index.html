@@ -1,0 +1,2639 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>解密圖書 DNA：五關愛書探險 | 圖書館互動闖關遊戲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Semantic */
+      --positive: #117a54;
+      --on-positive: #ffffff;
+      --positive-bg: #dff5ec;
+      --warning: #b86800;
+      --error-bg: #fde8e9;
+
+      /* Focus */
+      --focus: #006aa8;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Archivo', sans-serif;
+      --font-body: 'Noto Sans TC', 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-navy: 4px 4px 0 var(--outline);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .stage-title {
+      font-size: var(--headline-size);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .prose-lead {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+      font-size: var(--body-size);
+    }
+
+    .prose-note {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .highlight-flood {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 700;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .stamp-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+
+    .stamp-cleared {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .mono-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Riso Ink Blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-alt {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-flat {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--outline);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Hero & Passport Dashboard Strip */
+    .hero-header {
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .passport-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .passport-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: 3px 3px 0 var(--secondary);
+    }
+
+    .metric-tile:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: 3px 3px 0 var(--primary);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .metric-note {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .stage-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stage-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stage-pill:hover {
+      background: var(--surface-container-high);
+      transform: translate(-1px, -1px);
+    }
+
+    .stage-pill.is-cleared {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+
+    .stage-pill-code {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .stage-pill.is-cleared .stage-pill-code {
+      color: var(--positive);
+    }
+
+    .stage-pill-name {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.25;
+    }
+
+    .passport-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+    }
+
+    .progress-track {
+      flex: 1 1 220px;
+      height: 14px;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Section Architecture */
+    .stage-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: 2px solid var(--outline);
+    }
+
+    .stage-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .equal-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Interactive Option Buttons & Feedback */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translate(-1px, -1px);
+    }
+
+    .choice-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .choice-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+
+    .feedback-box {
+      padding: var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    .feedback-box.is-success {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+
+    .feedback-box.is-error {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    /* Stage 1: Book Anatomy */
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .book-svg-stage {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 290px;
+    }
+
+    .hotspot-group {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .hotspot-group:hover .hotspot-shape {
+      fill: var(--primary-container);
+    }
+
+    .hotspot-group.is-active .hotspot-shape {
+      fill: var(--secondary);
+    }
+
+    .part-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .part-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .part-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Stage 2: Knots & Oracle Bone Evolution */
+    .rope-canvas {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      justify-content: center;
+    }
+
+    .rope-line {
+      position: relative;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0 var(--space-md);
+      overflow-x: auto;
+    }
+
+    .rope-cord {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 4px;
+      background: var(--outline);
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+
+    .knot-node {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .knot-big {
+      width: 34px;
+      height: 34px;
+      background: var(--secondary);
+      color: var(--on-surface);
+    }
+
+    .knot-small {
+      width: 24px;
+      height: 24px;
+      background: var(--primary-container);
+      color: var(--on-surface);
+    }
+
+    .hanzi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .hanzi-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .hanzi-card.is-solved {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+
+    .hanzi-glyph-box {
+      height: 100px;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Stage 3: Overprint Chart & Book Factory */
+    .chart-box {
+      min-height: 280px;
+      width: 100%;
+    }
+
+    .chart .mark-blue {
+      fill: var(--data-1);
+      mix-blend-mode: multiply;
+    }
+
+    .chart .mark-magenta {
+      fill: var(--data-2);
+      mix-blend-mode: multiply;
+    }
+
+    .pipeline-list {
+      display: grid;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .pipeline-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+    }
+
+    .pipeline-controls {
+      display: flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Stage 4: Interactive Book Lab */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .lab-stage-box {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      min-height: 290px;
+      display: grid;
+      gap: var(--space-md);
+      align-content: center;
+    }
+
+    .lab-stage-box.is-dark-room {
+      background: var(--outline);
+      color: var(--on-primary);
+    }
+
+    .range-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .range-field label {
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Stage 5: Book Hospital */
+    .patient-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .patient-card.is-ok {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+    }
+
+    .patient-card.is-warn {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    /* Certificate */
+    .cert-frame {
+      background: var(--surface-container-low);
+      border: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .badge-slot {
+      border: 2px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+      place-items: center;
+      background: var(--background);
+    }
+
+    .badge-slot.is-earned {
+      border: 2px solid var(--outline);
+      background: var(--surface-container-high);
+      box-shadow: 3px 3px 0 var(--secondary);
+    }
+
+    .source-footer {
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .two-col, .equal-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .ink-block, .ink-block-alt, .cert-frame {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HERO & PASSPORT -->
+    <header class="hero-header">
+      <div>
+        <span class="stamp">LIBRARY QUEST // 館藏與閱讀素養闖關</span>
+        <h1 class="misregister hero-title">解密圖書 DNA：五關愛書探險</h1>
+        <p class="prose-lead">
+          每一本書都是一座微型的時光機。從<span class="highlight-flood">認識一本書的身體構造</span>出發，穿越遠古結繩、造紙與活字印刷革命，探索會跳出來的現代互動書，最後一起成為守護閱讀的愛書人！
+        </p>
+      </div>
+
+      <section class="ink-block passport-panel" aria-label="闖關護照總覽">
+        <div class="stage-header-row">
+          <div>
+            <span class="mono-code">EXPLORER PASSPORT</span>
+            <h2 class="subhead" style="margin-top: var(--space-xs);">我的探險進度與讀書人稱號</h2>
+          </div>
+          <span id="passport-status-badge" class="stamp stamp-accent">探險啟程中</span>
+        </div>
+
+        <div class="passport-metrics">
+          <div class="metric-tile">
+            <span class="mono-code">CLEARED STAGES</span>
+            <div class="metric-value"><span id="metric-cleared">0</span> / 5</div>
+            <div class="metric-note">已收集圖章關卡</div>
+          </div>
+          <div class="metric-tile">
+            <span class="mono-code">QUEST POINTS</span>
+            <div class="metric-value" id="metric-score">0</div>
+            <div class="metric-note">圖書知識探索積分</div>
+          </div>
+          <div class="metric-tile">
+            <span class="mono-code">READER RANK</span>
+            <div class="metric-value" id="metric-rank" style="font-size: 1.45rem;">見習愛書人</div>
+            <div class="metric-note" id="metric-rank-hint">完成第 1 關即可晉級</div>
+          </div>
+        </div>
+
+        <nav class="stage-nav-grid" aria-label="五個關卡快速導覽">
+          <a href="#stage-1" id="nav-stage-1" class="stage-pill">
+            <span class="stage-pill-code"><span>STAGE 01</span><span id="nav-badge-1">待挑戰</span></span>
+            <span class="stage-pill-name">圖書結構解剖</span>
+          </a>
+          <a href="#stage-2" id="nav-stage-2" class="stage-pill">
+            <span class="stage-pill-code"><span>STAGE 02</span><span id="nav-badge-2">待挑戰</span></span>
+            <span class="stage-pill-name">遠古記事與文字</span>
+          </a>
+          <a href="#stage-3" id="nav-stage-3" class="stage-pill">
+            <span class="stage-pill-code"><span>STAGE 03</span><span id="nav-badge-3">待挑戰</span></span>
+            <span class="stage-pill-name">造紙印刷與製書</span>
+          </a>
+          <a href="#stage-4" id="nav-stage-4" class="stage-pill">
+            <span class="stage-pill-code"><span>STAGE 04</span><span id="nav-badge-4">待挑戰</span></span>
+            <span class="stage-pill-name">進化互動奇幻書</span>
+          </a>
+          <a href="#stage-5" id="nav-stage-5" class="stage-pill">
+            <span class="stage-pill-code"><span>STAGE 05</span><span id="nav-badge-5">待挑戰</span></span>
+            <span class="stage-pill-name">圖書醫院愛書行</span>
+          </a>
+        </nav>
+
+        <div class="passport-actions">
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="overall-progressbar" aria-label="總關卡完成進度">
+            <div class="progress-fill" id="overall-progress-fill"></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="exportPassport()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>下載探險筆記</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-all" onclick="handleResetAll(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>重設闖關進度</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- =========================================================
+         STAGE 1: 圖書結構與功能
+         ========================================================= -->
+    <section id="stage-1" class="stage-section" aria-labelledby="stage-1-heading">
+      <div>
+        <div class="stage-header-row">
+          <span class="stamp">STAGE 01 // 圖書結構與功能</span>
+          <span id="stage1-clear-badge" class="stamp stamp-accent">進度 0 / 5 題</span>
+        </div>
+        <h2 id="stage-1-heading" class="misregister stage-title">一本書的身體密碼：從書衣到版權頁各有分工</h2>
+        <p class="prose-lead">
+          拿在手上的圖書，其實像人體一樣每個部位都有專屬功能。先點擊左側書本的各個部位認識「圖書 DNA」，再幫讀者解決右側的 5 個尋書線索吧！
+        </p>
+      </div>
+
+      <div class="two-col">
+        <!-- Interactive Book Anatomy Diagram -->
+        <div class="ink-block">
+          <div class="mode-switch" role="group" aria-label="切換外觀與內頁結構圖">
+            <button type="button" class="btn btn-primary" id="btn-book-exterior" onclick="setBookView('exterior')">外觀結構（書架視角）</button>
+            <button type="button" class="btn btn-ghost" id="btn-book-interior" onclick="setBookView('interior')">內頁結構（翻開視角）</button>
+          </div>
+
+          <div class="book-svg-stage" id="book-diagram-container">
+            <!-- Exterior SVG -->
+            <svg id="svg-book-exterior" viewBox="0 0 420 260" width="100%" style="max-width: 400px;" role="img" aria-label="圖書外觀結構互動示意圖">
+              <!-- Book Back Cover (封底) -->
+              <g class="hotspot-group" id="hs-back" onclick="inspectBookPart('back')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectBookPart('back');}">
+                <polygon class="hotspot-shape" points="250,45 365,65 365,225 250,205" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+                <rect x="275" y="160" width="60" height="28" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="305" y="178" text-anchor="middle" font-size="10" font-family="Space Mono, monospace" fill="var(--on-surface)">ISBN</text>
+                <text x="308" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">封底</text>
+              </g>
+              <!-- Book Spine (書背) -->
+              <g class="hotspot-group" id="hs-spine" onclick="inspectBookPart('spine')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectBookPart('spine');}">
+                <polygon class="hotspot-shape" points="205,40 250,45 250,205 205,200" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+                <text x="228" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)" writing-mode="tb">書背</text>
+                <rect x="213" y="158" width="29" height="32" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="227" y="178" text-anchor="middle" font-size="9" font-weight="700" fill="var(--primary)">索書號</text>
+              </g>
+              <!-- Book Front Cover (封面) -->
+              <g class="hotspot-group is-active" id="hs-cover" onclick="inspectBookPart('cover')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectBookPart('cover');}">
+                <polygon class="hotspot-shape" points="55,65 205,40 205,200 55,225" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+                <rect x="78" y="75" width="102" height="58" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+                <text x="129" y="108" text-anchor="middle" font-size="15" font-weight="900" fill="var(--on-primary)">封面</text>
+                <text x="129" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">書名・作者・出版社</text>
+              </g>
+              <!-- Book Obi / Jacket (書衣與書腰) -->
+              <g class="hotspot-group" id="hs-obi" onclick="inspectBookPart('obi')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectBookPart('obi');}">
+                <polygon class="hotspot-shape" points="55,175 205,150 205,188 55,213" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+                <text x="130" y="187" text-anchor="middle" font-size="12" font-weight="900" fill="var(--on-surface)" transform="rotate(-9.5 130 187)">書衣 / 書腰（保護與推薦）</text>
+              </g>
+            </svg>
+
+            <!-- Interior SVG -->
+            <svg id="svg-book-interior" viewBox="0 0 420 260" width="100%" style="max-width: 400px; display: none;" role="img" aria-label="圖書內頁結構互動示意圖">
+              <!-- Outer spread -->
+              <rect x="20" y="30" width="380" height="205" rx="4" fill="var(--outline)" />
+              <!-- Left Page: Title Page & Copyright -->
+              <g class="hotspot-group" id="hs-titlepage" onclick="inspectBookPart('titlepage')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectBookPart('titlepage');}">
+                <rect class="hotspot-shape" x="28" y="38" width="178" height="92" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="117" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">書名頁（扉頁）</text>
+                <text x="117" y="98" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">內頁正式的書名與作者門面</text>
+              </g>
+              <g class="hotspot-group" id="hs-copyright" onclick="inspectBookPart('copyright')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectBookPart('copyright');}">
+                <rect class="hotspot-shape" x="28" y="135" width="178" height="92" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="117" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">版權頁</text>
+                <text x="117" y="195" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">出版年份・版次・ISBN 身分證</text>
+              </g>
+              <!-- Right Page: TOC, Body, Index -->
+              <g class="hotspot-group" id="hs-toc" onclick="inspectBookPart('toc')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectBookPart('toc');}">
+                <rect class="hotspot-shape" x="214" y="38" width="178" height="58" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="303" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">目錄</text>
+                <text x="303" y="83" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">章節導覽與起始頁碼</text>
+              </g>
+              <g class="hotspot-group" id="hs-body" onclick="inspectBookPart('body')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectBookPart('body');}">
+                <rect class="hotspot-shape" x="214" y="101" width="178" height="65" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="303" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">正文（本文）</text>
+                <text x="303" y="149" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">故事與知識的核心主角</text>
+              </g>
+              <g class="hotspot-group" id="hs-index" onclick="inspectBookPart('index')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectBookPart('index');}">
+                <rect class="hotspot-shape" x="214" y="171" width="178" height="56" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="303" y="197" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">附錄與索引</text>
+                <text x="303" y="214" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">書末補充資料與關鍵字查頁碼</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="part-pill-list" aria-label="快速點選部位介紹">
+            <button type="button" class="part-pill is-active" data-part="cover" onclick="inspectBookPart('cover')">封面</button>
+            <button type="button" class="part-pill" data-part="spine" onclick="inspectBookPart('spine')">書背</button>
+            <button type="button" class="part-pill" data-part="back" onclick="inspectBookPart('back')">封底</button>
+            <button type="button" class="part-pill" data-part="obi" onclick="inspectBookPart('obi')">書衣／書腰</button>
+            <button type="button" class="part-pill" data-part="titlepage" onclick="inspectBookPart('titlepage')">書名頁</button>
+            <button type="button" class="part-pill" data-part="copyright" onclick="inspectBookPart('copyright')">版權頁</button>
+            <button type="button" class="part-pill" data-part="toc" onclick="inspectBookPart('toc')">目錄</button>
+            <button type="button" class="part-pill" data-part="body" onclick="inspectBookPart('body')">正文</button>
+            <button type="button" class="part-pill" data-part="index" onclick="inspectBookPart('index')">附錄／索引</button>
+          </div>
+
+          <div class="ink-block-flat" style="margin-top: var(--space-md);" id="book-part-inspector" aria-live="polite">
+            <span class="mono-code" style="color: var(--primary);">DNA 檔案 // 封面</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);" id="inspect-title">封面（Front Cover）</h3>
+            <p class="prose-note" id="inspect-desc">書本最外層的門面，保護內頁並以插畫吸引讀者，通常清楚標示書名、作者、繪者與出版社名稱。</p>
+          </div>
+        </div>
+
+        <!-- Stage 1 Challenge -->
+        <div class="ink-block-alt">
+          <div class="stage-header-row" style="margin-bottom: var(--space-sm);">
+            <span class="stamp">MISSION 01 // 圖書部位對對碰</span>
+            <span class="mono-code" id="s1-q-counter">第 1 / 5 題</span>
+          </div>
+          <h3 class="subhead" id="s1-q-prompt">載入題目中…</h3>
+          <p class="prose-note" style="margin-bottom: var(--space-md);">提示：不確定時，可以直接點擊左側的書本結構圖查找答案！</p>
+          <div class="choice-grid" id="s1-choices"></div>
+          <div class="feedback-box" id="s1-feedback" style="margin-top: var(--space-md);" aria-live="polite">
+            請選出對應的圖書部位，解鎖第一關「結構解剖員」印章。
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-ghost" onclick="prevS1Question()">上一題</button>
+            <button type="button" class="btn btn-primary" onclick="nextS1Question()">下一題</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 2: 遠古記事方法與文字發明
+         ========================================================= -->
+    <section id="stage-2" class="stage-section" aria-labelledby="stage-2-heading">
+      <div>
+        <div class="stage-header-row">
+          <span class="stamp">STAGE 02 // 遠古記事方法與文字發明</span>
+          <span id="stage2-clear-badge" class="stamp stamp-accent">尚未通關</span>
+        </div>
+        <h2 id="stage-2-heading" class="misregister stage-title">沒有文字怎麼辦？從結繩記事到倉頡造字的演化</h2>
+        <p class="prose-lead">
+          在書本與文字誕生前，先民靠結繩、刻木與岩畫記事，但只能記下粗略數量，久了容易遺忘。為了精準保存訊息，文字於焉誕生，並一步步從象形圖畫演變成今日的漢字。
+        </p>
+      </div>
+
+      <div class="two-col">
+        <!-- Interactive Knot Simulator -->
+        <div class="ink-block">
+          <span class="mono-code" style="color: var(--tertiary);">PART A // 古老結繩記事體驗</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">任務：為部落記下「2 件大事」與「3 件小事」</h3>
+          <p class="prose-note" style="margin-bottom: var(--space-md);">
+            試著在繩索上打結（大結代表大事、小結代表小事），感受一下古代沒有文字的限制吧！
+          </p>
+
+          <div class="rope-canvas">
+            <div class="rope-line" id="rope-line" aria-label="虛擬記事繩索">
+              <div class="rope-cord"></div>
+              <span class="prose-note" id="rope-empty-hint" style="background: var(--surface-container); padding: 0 var(--space-xs); z-index: 1;">繩子還是空的，點擊下方按鈕打結…</span>
+            </div>
+            <div class="mono-code" id="rope-summary">目前繩結：大結 0 個、小結 0 個</div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="addKnot('big')">打一個大結（大事）</button>
+            <button type="button" class="btn btn-secondary" onclick="addKnot('small')">打一個小結（小事）</button>
+            <button type="button" class="btn btn-ghost" onclick="clearKnots()">拆掉重打</button>
+          </div>
+
+          <div class="feedback-box" id="knot-feedback" style="margin-top: var(--space-md);" aria-live="polite">
+            當你完成「2 個大結 + 3 個小結」，系統將協助你體會結繩記事的瓶頸。
+          </div>
+        </div>
+
+        <!-- Oracle Bone to Modern Hanzi Slider + Quiz -->
+        <div class="ink-block-alt">
+          <div class="stage-header-row" style="margin-bottom: var(--space-sm);">
+            <span class="stamp">PART B // 漢字演進解碼</span>
+            <span class="mono-code" id="s2-solved-count">已解碼 0 / 4 字</span>
+          </div>
+          <h3 class="subhead">拉動時代滑桿，猜猜這些甲骨文是什麼字？</h3>
+          <div class="range-field" style="margin-bottom: var(--space-md);">
+            <label for="era-slider">字體演變時代：<span id="era-label" class="highlight-flood">甲骨文（商代・圖畫象形）</span></label>
+            <input type="range" id="era-slider" min="0" max="2" step="1" value="0" oninput="setHanziEra(this.value)">
+          </div>
+
+          <div class="hanzi-grid" id="hanzi-quiz-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 3: 紙張與印刷術的演進及現代書製作
+         ========================================================= -->
+    <section id="stage-3" class="stage-section" aria-labelledby="stage-3-heading">
+      <div>
+        <div class="stage-header-row">
+          <span class="stamp">STAGE 03 // 紙張、印刷術與現代書製作</span>
+          <span id="stage3-clear-badge" class="stamp stamp-accent">尚未通關</span>
+        </div>
+        <h2 id="stage-3-heading" class="misregister stage-title">從五車竹簡到高速印刷：尋找最輕便的載體</h2>
+        <p class="prose-lead">
+          古人不斷尋找更好寫、更輕巧的記事載體：從沉重的龜甲與竹簡、昂貴的絲帛與羊皮紙，直到蔡倫改良造紙術與畢昇發明活字印刷，知識才真正飛入尋常百姓家。
+        </p>
+      </div>
+
+      <div class="equal-col">
+        <!-- Overprint Chart + Carrier Quiz -->
+        <div class="ink-block">
+          <span class="mono-code" style="color: var(--primary);">OVERPRINT COMPARISON // 載體性能圖譜</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">古代書寫載體「便攜輕巧度」vs.「平民負擔度」</h3>
+          <p class="prose-note" style="margin-bottom: var(--space-md);">
+            藍色代表輕巧好攜帶的程度，洋紅代表一般百姓負擔得起的程度；雙色重疊處代表兩者兼具的平衡點。
+          </p>
+
+          <svg class="chart chart-box" viewBox="0 0 460 230" role="img" aria-label="古代書寫載體便攜度與親民度比較圖">
+            <!-- Gridlines -->
+            <line x1="95" y1="20" x2="95" y2="195" stroke="var(--outline)" stroke-width="2" />
+            <line x1="95" y1="195" x2="440" y2="195" stroke="var(--outline)" stroke-width="2" />
+            <line x1="180" y1="20" x2="180" y2="195" stroke="var(--outline-variant)" stroke-dasharray="4 4" />
+            <line x1="265" y1="20" x2="265" y2="195" stroke="var(--outline-variant)" stroke-dasharray="4 4" />
+            <line x1="350" y1="20" x2="350" y2="195" stroke="var(--outline-variant)" stroke-dasharray="4 4" />
+            <line x1="435" y1="20" x2="435" y2="195" stroke="var(--outline-variant)" stroke-dasharray="4 4" />
+
+            <!-- Y Labels -->
+            <text x="85" y="45" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">龜甲獸骨</text>
+            <text x="85" y="80" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">竹簡木牘</text>
+            <text x="85" y="115" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">絲帛 / 羊皮</text>
+            <text x="85" y="150" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">蔡倫植物紙</text>
+            <text x="85" y="182" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)">活字紙本書</text>
+
+            <!-- Bars: Blue (Portability) + Magenta (Affordability) -->
+            <rect class="mark-blue" x="97" y="30" width="35" height="12" />
+            <rect class="mark-magenta" x="97" y="44" width="55" height="12" />
+
+            <rect class="mark-blue" x="97" y="65" width="75" height="12" />
+            <rect class="mark-magenta" x="97" y="79" width="160" height="12" />
+
+            <rect class="mark-blue" x="97" y="100" width="230" height="12" />
+            <rect class="mark-magenta" x="97" y="114" width="45" height="12" />
+
+            <rect class="mark-blue" x="97" y="135" width="305" height="16" />
+            <rect class="mark-magenta" x="97" y="141" width="295" height="16" />
+
+            <rect class="mark-blue" x="97" y="168" width="325" height="16" />
+            <rect class="mark-magenta" x="97" y="174" width="330" height="16" />
+
+            <!-- Legend -->
+            <rect class="mark-blue" x="100" y="206" width="14" height="14" />
+            <text x="120" y="218" font-size="11.5" font-weight="700" fill="var(--on-surface)">輕巧便攜度</text>
+            <rect class="mark-magenta" x="215" y="206" width="14" height="14" />
+            <text x="235" y="218" font-size="11.5" font-weight="700" fill="var(--on-surface)">平民負擔度</text>
+            <text x="330" y="218" font-size="11" font-family="Space Mono, monospace" fill="var(--tertiary)">疊色 = 普及關鍵</text>
+          </svg>
+
+          <div style="margin-top: var(--space-md); border-top: 2px solid var(--outline); padding-top: var(--space-md);">
+            <div class="stage-header-row" style="margin-bottom: var(--space-sm);">
+              <span class="stamp">PART A // 歷史選材考驗</span>
+              <span class="mono-code" id="s3-carrier-count">0 / 3 題</span>
+            </div>
+            <div id="s3-carrier-quiz"></div>
+          </div>
+        </div>
+
+        <!-- Modern Book Making Pipeline -->
+        <div class="ink-block-alt">
+          <div class="stage-header-row" style="margin-bottom: var(--space-sm);">
+            <span class="stamp">PART B // 現代書製作生產線</span>
+            <span class="mono-code" id="s3-order-status">待組裝</span>
+          </div>
+          <h3 class="subhead">把現代書誕生的 5 個工序按正確順序排好！</h3>
+          <p class="prose-note" style="margin-bottom: var(--space-md);">
+            從作者腦中的靈感到書店架上的新書，請使用右側的「上移／下移」按鈕調整順序，再按下「啟動印刷裝訂機」檢驗！
+          </p>
+
+          <ol class="pipeline-list" id="pipeline-list"></ol>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="checkPipelineOrder()">啟動印刷裝訂機</button>
+            <button type="button" class="btn btn-ghost" onclick="shufflePipeline()">重新打亂工序</button>
+          </div>
+
+          <div class="feedback-box" id="s3-pipeline-feedback" style="margin-top: var(--space-md);" aria-live="polite">
+            想想看：是先「編輯校對」還是先「寫作繪圖」？是先「印刷」還是先「裝訂」呢？
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 4: 不斷進化的現代與互動書籍
+         ========================================================= -->
+    <section id="stage-4" class="stage-section" aria-labelledby="stage-4-heading">
+      <div>
+        <div class="stage-header-row">
+          <span class="stamp">STAGE 04 // 不斷進化的現代與互動書籍</span>
+          <span id="stage4-clear-badge" class="stamp stamp-accent">尚未通關</span>
+        </div>
+        <h2 id="stage-4-heading" class="misregister stage-title">書本不只能用讀的：立體、光柵、AR 與光影奇幻體驗</h2>
+        <p class="prose-lead">
+          現代書本結合紙藝機關、視覺錯覺、光線投影與數位科技，變成能拉、能照、能互動的立體劇場！先切換下方 4 種模擬器動手玩玩看，再當小小策展人為讀者配對書籍。
+        </p>
+      </div>
+
+      <div class="two-col">
+        <!-- 4 Interactive Simulators -->
+        <div class="ink-block">
+          <span class="mono-code" style="color: var(--primary);">INTERACTIVE BOOK LAB // 四大互動書模擬器</span>
+          <div class="lab-tabs" style="margin: var(--space-sm) 0 var(--space-md) 0;" role="tablist" aria-label="選擇互動書模擬器">
+            <button type="button" class="btn btn-primary" id="tab-sim-popup" onclick="switchBookSim('popup')">1. 立體書</button>
+            <button type="button" class="btn btn-ghost" id="tab-sim-scan" onclick="switchBookSim('scan')">2. 光柵動畫書</button>
+            <button type="button" class="btn btn-ghost" id="tab-sim-shadow" onclick="switchBookSim('shadow')">3. 光影書</button>
+            <button type="button" class="btn btn-ghost" id="tab-sim-ar" onclick="switchBookSim('ar')">4. AR 擴增實境</button>
+          </div>
+
+          <!-- Sim 1: Pop-up Book -->
+          <div id="sim-panel-popup" class="lab-stage-box">
+            <svg viewBox="0 0 360 190" width="100%" aria-label="立體書彈跳模擬視覺">
+              <!-- Book Base -->
+              <polygon points="30,145 180,125 330,145 180,175" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+              <line x1="180" y1="125" x2="180" y2="175" stroke="var(--outline)" stroke-width="2" />
+              <!-- Pop-up Castle group scaled by slider -->
+              <g id="popup-castle-group" transform="translate(180,142) scale(1, 0.15) translate(-180,-142)">
+                <rect x="145" y="75" width="70" height="65" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+                <polygon points="140,75 180,42 220,75" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2.5" />
+                <rect x="115" y="95" width="30" height="45" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="215" y="95" width="30" height="45" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="169" y="108" width="22" height="32" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+              </g>
+            </svg>
+            <div class="range-field">
+              <label for="slider-popup">翻開書頁角度：<span id="val-popup">15°</span></label>
+              <input type="range" id="slider-popup" min="0" max="100" value="15" oninput="updatePopupSim(this.value)">
+            </div>
+            <p class="prose-note">原理：利用 V 型與平行摺紙結構，翻開書頁時把平面的紙雕拉起來變成 3D 場景！</p>
+          </div>
+
+          <!-- Sim 2: Scanimation -->
+          <div id="sim-panel-scan" class="lab-stage-box" style="display: none;">
+            <svg viewBox="0 0 360 180" width="100%" aria-label="光柵動畫書視覺暫留模擬">
+              <rect x="20" y="20" width="320" height="140" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+              <!-- Striped background frames (6 interleaved strips) -->
+              <g id="scan-bird-layer">
+                <circle cx="110" cy="90" r="24" fill="var(--primary)" />
+                <path id="scan-wing-a" d="M 105 90 Q 155 45 205 65 Q 160 88 135 95 Z" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+                <path id="scan-wing-b" d="M 105 90 Q 155 135 205 115 Q 160 92 135 85 Z" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" opacity="0.2" />
+                <polygon points="220,86 245,92 220,98" fill="var(--tertiary)" />
+                <circle cx="206" cy="86" r="14" fill="var(--primary)" />
+              </g>
+              <!-- Movable Acetate Grating -->
+              <g id="scan-grating" transform="translate(0, 0)">
+                <rect x="30" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="48" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="66" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="84" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="102" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="120" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="138" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="156" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="174" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="192" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="210" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="228" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="246" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="264" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="282" y="25" width="8" height="130" fill="var(--outline)" />
+                <rect x="300" y="25" width="8" height="130" fill="var(--outline)" />
+              </g>
+            </svg>
+            <div class="range-field">
+              <label for="slider-scan">左右滑動透明條紋光柵片：<span id="val-scan">0 px</span></label>
+              <input type="range" id="slider-scan" min="-40" max="40" value="0" oninput="updateScanSim(this.value)">
+            </div>
+            <p class="prose-note">原理：不需電力！黑色條紋交替遮擋相鄰的分解動作圖，大腦透過視覺暫留就把靜態書頁看成動畫了。</p>
+          </div>
+
+          <!-- Sim 3: Shadow Book -->
+          <div id="sim-panel-shadow" class="lab-stage-box is-dark-room" style="display: none;">
+            <svg viewBox="0 0 360 180" width="100%" aria-label="光影書投影模擬">
+              <!-- Wall backdrop -->
+              <rect x="10" y="10" width="340" height="160" fill="var(--outline)" stroke="var(--on-primary)" stroke-width="1.5" />
+              <!-- Projected Light Cone -->
+              <polygon id="shadow-cone" points="70,155 120,25 320,25" fill="var(--primary-container)" opacity="0.28" />
+              <!-- Projected Huge Shadow -->
+              <g id="shadow-cast" transform="translate(180, 90) scale(1.3)">
+                <path d="M -25 25 L -25 -15 L -5 -32 L 15 -15 L 15 25 Z" fill="var(--outline)" opacity="0.85" />
+                <circle cx="32" cy="-22" r="10" fill="var(--outline)" opacity="0.85" />
+              </g>
+              <!-- Cutout paper page -->
+              <rect x="135" y="110" width="90" height="50" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <path d="M 162 152 L 162 128 L 176 118 L 190 128 L 190 152 Z" fill="var(--primary)" />
+              <!-- Flashlight -->
+              <circle id="flashlight-dot" cx="70" cy="155" r="9" fill="var(--primary-container)" />
+            </svg>
+            <div class="range-field">
+              <label for="slider-shadow" style="color: var(--on-primary);">移動手電筒照射角度：<span id="val-shadow">靠左</span></label>
+              <input type="range" id="slider-shadow" min="0" max="100" value="20" oninput="updateShadowSim(this.value)">
+            </div>
+            <p class="prose-note" style="color: var(--surface-container);">原理：關上燈，用手電筒穿過鏤空紙雕，就能在睡前把牆壁變成故事大銀幕。</p>
+          </div>
+
+          <!-- Sim 4: AR Book -->
+          <div id="sim-panel-ar" class="lab-stage-box" style="display: none;">
+            <svg viewBox="0 0 360 180" width="100%" aria-label="AR 擴增實境書掃描模擬">
+              <!-- Flat book page -->
+              <polygon points="50,145 110,105 310,105 250,145" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+              <rect x="145" y="116" width="60" height="20" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="175" y="130" text-anchor="middle" font-size="10" font-family="Space Mono, monospace" fill="var(--on-surface)">AR MARKER</text>
+              <!-- Hologram hidden until scanned -->
+              <g id="ar-hologram" style="display: none;">
+                <line x1="145" y1="126" x2="135" y2="55" stroke="var(--primary)" stroke-dasharray="4 3" stroke-width="2" />
+                <line x1="205" y1="126" x2="215" y2="55" stroke="var(--primary)" stroke-dasharray="4 3" stroke-width="2" />
+                <circle cx="175" cy="58" r="34" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+                <ellipse cx="175" cy="58" rx="52" ry="12" fill="none" stroke="var(--secondary)" stroke-width="3" transform="rotate(-14 175 58)" />
+                <text x="175" y="63" text-anchor="middle" font-size="12" font-weight="900" fill="var(--on-surface)">3D 土星</text>
+              </g>
+            </svg>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" id="btn-ar-scan" onclick="toggleArScan()">啟動平板 AR 掃描鏡頭</button>
+              <span class="mono-code" id="ar-status-text">狀態：等待掃描書頁…</span>
+            </div>
+            <p class="prose-note">原理：結合手機或平板相機辨識書頁圖騰，讓書上的行星、恐龍在螢幕裡立體旋轉並發出解說聲音。</p>
+          </div>
+        </div>
+
+        <!-- Stage 4 Curator Quiz -->
+        <div class="ink-block-alt">
+          <div class="stage-header-row" style="margin-bottom: var(--space-sm);">
+            <span class="stamp">MISSION 04 // 小小書店策展人</span>
+            <span class="mono-code" id="s4-q-counter">0 / 4 位讀者</span>
+          </div>
+          <h3 class="subhead">為這四位圖書館讀者推薦最適合的互動書！</h3>
+          <p class="prose-note" style="margin-bottom: var(--space-md);">
+            體驗過 4 種模擬器後，請幫每位讀者挑對書本類型（同時提醒：電子書與有聲書也是現代非常便利的閱讀進化喔！）。
+          </p>
+          <div id="s4-quiz-list" style="display: grid; gap: var(--space-md);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 5: 愛惜書籍與珍惜閱讀的態度
+         ========================================================= -->
+    <section id="stage-5" class="stage-section" aria-labelledby="stage-5-heading">
+      <div>
+        <div class="stage-header-row">
+          <span class="stamp">STAGE 05 // 愛惜書籍與珍惜閱讀的態度</span>
+          <span id="stage5-clear-badge" class="stamp stamp-accent">尚未通關</span>
+        </div>
+        <h2 id="stage-5-heading" class="misregister stage-title">圖書急診室：成為守護公共閱讀的愛書守護神</h2>
+        <p class="prose-lead">
+          每一本書都經歷了漫長的歷史演進與無數雙手才來到我們面前。請檢查以下 6 個圖書館日常情境，判斷哪些是「愛書好行為 (O)」，哪些是會讓書受傷的「傷書 NG 行為 (X)」！
+        </p>
+      </div>
+
+      <div class="card-grid" id="stage5-hospital-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         COMPLETION PASSPORT & SOURCES
+         ========================================================= -->
+    <section class="stage-section" aria-labelledby="cert-heading">
+      <div class="cert-frame">
+        <div class="stage-header-row">
+          <div>
+            <span class="stamp">COMPLETION CERTIFICATE // 探險護照總結</span>
+            <h2 id="cert-heading" class="subhead" style="margin-top: var(--space-sm); font-size: var(--headline-size);">圖書 DNA 愛書人榮譽證書</h2>
+          </div>
+          <span class="mono-code" id="cert-date-label">PASSPORT RECORD</span>
+        </div>
+
+        <p class="prose-lead" id="cert-summary-text">
+          完成上方 5 個關卡後，這裡將點亮全部 5 枚「圖書探險印章」，你也可以隨時下載個人探險紀錄留念！
+        </p>
+
+        <div class="stamp-grid" id="cert-stamp-grid">
+          <div class="badge-slot" id="cert-slot-1">
+            <span class="mono-code">STAMP 01</span>
+            <strong>結構解剖員</strong>
+            <span class="prose-note" id="cert-state-1">尚未取得</span>
+          </div>
+          <div class="badge-slot" id="cert-slot-2">
+            <span class="mono-code">STAMP 02</span>
+            <strong>文字考古家</strong>
+            <span class="prose-note" id="cert-state-2">尚未取得</span>
+          </div>
+          <div class="badge-slot" id="cert-slot-3">
+            <span class="mono-code">STAMP 03</span>
+            <strong>製書工藝師</strong>
+            <span class="prose-note" id="cert-state-3">尚未取得</span>
+          </div>
+          <div class="badge-slot" id="cert-slot-4">
+            <span class="mono-code">STAMP 04</span>
+            <strong>未來領航員</strong>
+            <span class="prose-note" id="cert-state-4">尚未取得</span>
+          </div>
+          <div class="badge-slot" id="cert-slot-5">
+            <span class="mono-code">STAMP 05</span>
+            <strong>愛書守護神</strong>
+            <span class="prose-note" id="cert-state-5">尚未取得</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="btn btn-primary" onclick="exportPassport()">
+            <i data-lucide="award" aria-hidden="true"></i>
+            <span>匯出我的通關探險證書 (.txt)</span>
+          </button>
+          <a href="#stage-1" class="btn btn-ghost">回到第一關複習</a>
+        </div>
+      </div>
+
+      <footer class="source-footer">
+        <strong>資料與課程設計參考來源</strong>
+        <span>1. 教育部增置國小圖書教師輔導與教育訓練計畫：圖書資訊利用教育教學綱要（圖 2-1-1「圖書結構」、圖 2-1-2「瞭解書籍的演變與發展」）。</span>
+        <span>2. 國家教育研究院《圖書結構》名詞定義、學習吧！《書的結構》、國立公共資訊圖書館《解密圖書 DNA》教學資源。</span>
+        <span>3. 延伸閱讀教材：《未來少年》第 14 期〈走進書的世界〉、《字的故事》、《記事情》、《書的手藝人》、《紙・書・印刷術》。</span>
+      </footer>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==========================================================
+       DATA DEFINITIONS (All strings in backticks for safety)
+       ========================================================== */
+    const BOOK_PARTS = {
+      cover: {
+        view: `exterior`,
+        title: `封面（Front Cover）`,
+        desc: `書籍最外層的門面，能保護內頁並吸引讀者目光，通常印有書名、作者、繪者與出版社等重要資訊。`
+      },
+      spine: {
+        view: `exterior`,
+        title: `書背／書脊（Spine）`,
+        desc: `連接封面與封底的側邊裝訂處。當書直立排在圖書館書架上時，我們主要靠書背上的書名與「索書號書標」來找書！`
+      },
+      back: {
+        view: `exterior`,
+        title: `封底（Back Cover）`,
+        desc: `書本的背面，常見內容簡介、定價，以及每本正式出版書籍專屬的 13 碼「國際標準書號（ISBN）」條碼。`
+      },
+      obi: {
+        view: `exterior`,
+        title: `書衣與書腰（Dust Jacket / Obi）`,
+        desc: `包覆在封面外的活動護套或環繞書腰紙條，兼具保護書皮與展示得獎紀錄、名人推薦語的功能。`
+      },
+      titlepage: {
+        view: `interior`,
+        title: `書名頁／扉頁（Title Page）`,
+        desc: `翻開書本進入正文前的正式頁面，完整載明正副書名、作者、譯者及出版機構，如同書本進入正題的門牌。`
+      },
+      copyright: {
+        view: `interior`,
+        title: `版權頁（Copyright Page）`,
+        desc: `宛如圖書的「身分證」！詳細記載出版年月、版次、作者與出版者聯絡資訊、印刷廠以及 ISBN 號碼。`
+      },
+      toc: {
+        view: `interior`,
+        title: `目錄（Table of Contents）`,
+        desc: `整理全書各單元或章節標題與對應起始頁碼的導覽清單，幫助讀者快速掌握全書架構。`
+      },
+      body: {
+        view: `interior`,
+        title: `正文／本文（Body Text）`,
+        desc: `整本書篇幅最多、最核心的內容主體，承載作者想傳達的故事、知識與插圖。`
+      },
+      index: {
+        view: `interior`,
+        title: `附錄與索引（Appendix & Index）`,
+        desc: `常放在書末的實用工具。附錄提供延伸補充資料；索引則依筆畫、注音或主題列出關鍵字頁碼，方便快速檢索。`
+      }
+    };
+
+    const STAGE1_QUESTIONS = [
+      {
+        prompt: `在圖書館滿滿的書架中，哪一個部位會朝外展示書名與「索書號書標」，讓人一眼認出它？`,
+        answer: `spine`,
+        options: [`cover`, `spine`, `back`, `copyright`],
+        explain: `答對了！書直立擺在書架上時，「書背（書脊）」朝外，圖書館員也會在書背下方貼上索書號書標方便找書。`
+      },
+      {
+        prompt: `想查詢這本書是「哪一年幾月出版」、出版社與 ISBN 編號，宛如書本身分證的是哪一頁？`,
+        answer: `copyright`,
+        options: [`toc`, `titlepage`, `copyright`, `index`],
+        explain: `答對了！「版權頁」記錄著出版年月、版次、著作權歸屬與 ISBN，是查詢書籍出版資料的關鍵頁面。`
+      },
+      {
+        prompt: `翻開一本厚厚的百科全書，想直接查「活字印刷」這個關鍵詞出現在第幾頁，書末的哪個結構最省時？`,
+        answer: `index`,
+        options: [`obi`, `body`, `back`, `index`],
+        explain: `答對了！除了書前的目錄外，知識類書籍書末的「索引」能直接依照關鍵字指引你翻到精確頁碼。`
+      },
+      {
+        prompt: `包在精裝書封面外層、印著推薦語或「榮獲好書推薦」折口，既能保護書皮又能拆下的紙套是？`,
+        answer: `obi`,
+        options: [`obi`, `spine`, `titlepage`, `toc`],
+        explain: `答對了！「書衣／書腰」常套在封面外側，用來保護封面並傳達推薦與獲獎資訊。`
+      },
+      {
+        prompt: `還沒打開書本前，書的最正面、印有書名與主視覺插畫來吸引讀者的部位是？`,
+        answer: `cover`,
+        options: [`back`, `cover`, `toc`, `copyright`],
+        explain: `答對了！「封面」是書籍的第一印象，也會標明書名、作者、繪者與出版社。`
+      }
+    ];
+
+    const STAGE2_HANZI = [
+      {
+        id: `ri`,
+        meaning: `太陽圓圓的輪廓與中心光芒`,
+        answer: `日`,
+        choices: [`日`, `月`, `目`],
+        paths: [
+          `<circle cx="50" cy="50" r="24" fill="none" stroke="var(--outline)" stroke-width="5"/><circle cx="50" cy="50" r="5" fill="var(--tertiary)"/>`,
+          `<rect x="30" y="22" width="40" height="56" rx="14" fill="none" stroke="var(--outline)" stroke-width="5"/><line x1="32" y1="50" x2="68" y2="50" stroke="var(--outline)" stroke-width="4"/>`,
+          `<text x="50" y="66" text-anchor="middle" font-size="48" font-weight="900" fill="var(--outline)">日</text>`
+        ]
+      },
+      {
+        id: `shan`,
+        meaning: `三座高低連綿的山峰`,
+        answer: `山`,
+        choices: [`川`, `山`, `火`],
+        paths: [
+          `<path d="M18 72 L30 34 L42 72 M42 72 L50 22 L58 72 M58 72 L70 36 L82 72" fill="none" stroke="var(--outline)" stroke-width="5" stroke-linejoin="round"/><line x1="14" y1="74" x2="86" y2="74" stroke="var(--outline)" stroke-width="5"/>`,
+          `<path d="M24 34 L24 72 L76 72 L76 34 M50 20 L50 72" fill="none" stroke="var(--outline)" stroke-width="5" stroke-linecap="round"/>`,
+          `<text x="50" y="66" text-anchor="middle" font-size="48" font-weight="900" fill="var(--outline)">山</text>`
+        ]
+      },
+      {
+        id: `ce`,
+        meaning: `把一根根竹簡用繩子串編起來的「冊」`,
+        answer: `冊`,
+        choices: [`冊`, `竹`, `門`],
+        paths: [
+          `<line x1="25" y1="22" x2="25" y2="78" stroke="var(--outline)" stroke-width="4.5"/><line x1="42" y1="20" x2="42" y2="80" stroke="var(--outline)" stroke-width="4.5"/><line x1="58" y1="20" x2="58" y2="80" stroke="var(--outline)" stroke-width="4.5"/><line x1="75" y1="22" x2="75" y2="78" stroke="var(--outline)" stroke-width="4.5"/><path d="M16 40 Q50 52 84 40 M16 62 Q50 50 84 62" fill="none" stroke="var(--tertiary)" stroke-width="4"/>`,
+          `<path d="M24 24 L24 76 M42 24 L42 76 M58 24 L58 76 M76 24 L76 76 M18 46 L82 46" fill="none" stroke="var(--outline)" stroke-width="4.5"/>`,
+          `<text x="50" y="66" text-anchor="middle" font-size="48" font-weight="900" fill="var(--outline)">冊</text>`
+        ]
+      },
+      {
+        id: `yu`,
+        meaning: `頭、魚鱗身體與分叉的尾巴`,
+        answer: `魚`,
+        choices: [`鳥`, `龜`, `魚`],
+        paths: [
+          `<path d="M50 18 Q34 38 50 62 Q66 38 50 18 Z" fill="none" stroke="var(--outline)" stroke-width="4.5"/><line x1="39" y1="42" x2="61" y2="42" stroke="var(--outline)" stroke-width="3.5"/><path d="M50 62 L36 80 M50 62 L64 80" fill="none" stroke="var(--outline)" stroke-width="4.5"/>`,
+          `<rect x="35" y="34" width="30" height="32" rx="8" fill="none" stroke="var(--outline)" stroke-width="4.5"/><path d="M40 34 L50 20 L60 34 M32 76 L68 76" fill="none" stroke="var(--outline)" stroke-width="4"/>`,
+          `<text x="50" y="66" text-anchor="middle" font-size="48" font-weight="900" fill="var(--outline)">魚</text>`
+        ]
+      }
+    ];
+
+    const STAGE3_CARRIER_QUIZ = [
+      {
+        prompt: `古人說「學富五車」形容讀了很多書，其實是因為當時的書太重，需要五輛牛車才能載完！那時最可能是哪種載體？`,
+        answer: 1,
+        options: [`絲綢縑帛`, `竹簡木牘`, `植物纖維紙`],
+        explain: `沒錯！戰國與漢初常用竹片與木片刻字串成「竹簡」，重量極驚人，才會有「學富五車」的說法。`
+      },
+      {
+        prompt: `東漢蔡倫利用樹皮、麻頭、破布與舊漁網改良了哪項發明，讓書寫材料變得既輕便又便宜？`,
+        answer: 2,
+        options: [`羊皮紙鞣製術`, `雕版印刷術`, `植物纖維造紙術`],
+        explain: `沒錯！蔡倫總結前人經驗改良造紙術，用廉價易得的植物纖維造紙，大幅推動知識普及。`
+      },
+      {
+        prompt: `相比「整塊木頭刻字、刻錯一個字就整版報廢」的雕版印刷，北宋畢昇發明的哪項技術能重複拆裝單字？`,
+        answer: 0,
+        options: [`活字印刷術`, `石版平印術`, `數位雷射列印`],
+        explain: `答對了！畢昇發明的「泥活字印刷術」把每個字做成獨立活字塊，排版後可重複使用，是印刷史的重大突破！`
+      }
+    ];
+
+    const STAGE3_PIPELINE_STEPS = [
+      { id: 0, title: `1. 創作構思與寫繪`, desc: `作者撰寫文稿、繪者繪製插畫` },
+      { id: 1, title: `2. 編輯審稿與校對`, desc: `企劃內容結構、反覆查證與抓錯字` },
+      { id: 2, title: `3. 美術排版與設計`, desc: `設計封面書衣、字級行距與版面美感` },
+      { id: 3, title: `4. 製版與上機印刷`, desc: `把多頁拼成大印張，精準套色印刷` },
+      { id: 4, title: `5. 摺頁裁切與裝訂`, desc: `將大印張摺疊成冊、修邊並膠裝穿線` }
+    ];
+
+    const STAGE4_CURATOR_QUIZ = [
+      {
+        prompt: `讀者小安：「我想在睡前關燈後，用手電筒把森林故事投影在房間牆面上！」`,
+        answer: `shadow`,
+        options: [
+          { id: `popup`, label: `立體書` },
+          { id: `scan`, label: `光柵動畫書` },
+          { id: `shadow`, label: `光影書` },
+          { id: `ar`, label: `AR 擴增實境書` }
+        ],
+        explain: `推薦正確！光影書利用鏤空紙雕與手電筒光線，關燈後就是最夢幻的房間小劇場。`
+      },
+      {
+        prompt: `讀者阿Ken：「不用平板也不用充電，只要左右滑動黑色條紋透明片，書上的動物就會動起來！」`,
+        answer: `scan`,
+        options: [
+          { id: `popup`, label: `立體書` },
+          { id: `scan`, label: `光柵動畫書` },
+          { id: `shadow`, label: `光影書` },
+          { id: `ar`, label: `AR 擴增實境書` }
+        ],
+        explain: `推薦正確！光柵動畫書透過條紋錯位與視覺暫留，純手工滑動就能讓圖案奔跑起來。`
+      },
+      {
+        prompt: `讀者美美：「我想用平板鏡頭掃描書頁，讓 3D 恐龍在桌上走動，還能聽到恐龍的介紹聲音！」`,
+        answer: `ar`,
+        options: [
+          { id: `popup`, label: `立體書` },
+          { id: `scan`, label: `光柵動畫書` },
+          { id: `shadow`, label: `光影書` },
+          { id: `ar`, label: `AR 擴增實境書` }
+        ],
+        explain: `推薦正確！AR 擴增實境書把實體書頁變成辨識標記，結合行動裝置展現 3D 影像與音效。`
+      },
+      {
+        prompt: `讀者小樂：「我喜歡打開書頁的那一瞬間，整座紙做的城堡立刻彈跳立起來的驚喜感！」`,
+        answer: `popup`,
+        options: [
+          { id: `popup`, label: `立體書` },
+          { id: `scan`, label: `光柵動畫書` },
+          { id: `shadow`, label: `光影書` },
+          { id: `ar`, label: `AR 擴增實境書` }
+        ],
+        explain: `推薦正確！立體書運用精巧的紙藝摺疊機關，一翻開就呈現立體層次！`
+      }
+    ];
+
+    const STAGE5_CASES = [
+      {
+        id: 0,
+        title: `情境 1：倒扣壓平`,
+        scenario: `讀到一半臨時要去洗手間，直接把書本攤開、「書背朝上倒扣」在桌上作記號。`,
+        correct: `ng`,
+        explain: `傷書 NG！倒扣攤平會過度拉扯書背膠裝或書線，書頁很容易鬆脫散落，請改用輕薄的書籤並合上書本。`
+      },
+      {
+        id: 1,
+        title: `情境 2：書水分離`,
+        scenario: `在書桌前想喝口水時，先把圖書館借來的書收進旁邊乾燥的書袋，或離水杯遠一點。`,
+        correct: `ok`,
+        explain: `愛書好行為！紙張最怕水漬、飲料與油污，飲料滴落不但使紙張起皺變形，也容易發霉吸引書蟲。`
+      },
+      {
+        id: 2,
+        title: `情境 3：從書架取書`,
+        scenario: `看到書架上排得緊緊的書，直接用手指頭用力勾住「書背最頂端」往下硬扯出來。`,
+        correct: `ng`,
+        explain: `傷書 NG！硬拉書背頂端最容易讓書脊撕裂破損！正確做法是先輕推左右兩側的書，再握住書身兩側平穩抽出。`
+      },
+      {
+        id: 3,
+        title: `情境 4：做筆記方式`,
+        scenario: `看到圖書館的公用書有一段很棒的句子，用便利貼貼在旁邊或抄寫在自己的筆記本上，不在書上畫線。`,
+        correct: `ok`,
+        explain: `愛書好行為！公共圖書屬於所有讀者共享，不在公用書塗鴉、折角或畫重點，是對下一位讀者的溫柔禮貌。`
+      },
+      {
+        id: 4,
+        title: `情境 5：折角作記號`,
+        scenario: `手邊剛好沒有書籤，就把書頁右上角「狠狠折出一個大三角形」當作閱讀進度記號。`,
+        correct: `ng`,
+        explain: `傷書 NG！摺頁角會在紙張纖維留下永久折痕，久了容易斷裂缺角；用一張小紙片當書籤就能輕鬆解決。`
+      },
+      {
+        id: 5,
+        title: `情境 6：雨天護書`,
+        scenario: `下大雨要走去圖書館還書，特別多套一層防水袋才放進背包裡，避免書背被雨水潑濕。`,
+        correct: `ok`,
+        explain: `愛書好行為！幫書本穿上防水雨衣，並遠離潮濕與陽光直射處，就能讓一本好書陪伴更多人好多年。`
+      }
+    ];
+
+    /* ==========================================================
+       APPLICATION STATE
+       ========================================================== */
+    const DEFAULT_STATE = {
+      s1CurrentQ: 0,
+      s1Solved: [],
+      s2Knots: [],
+      s2KnotCompleted: false,
+      s2HanziSolved: [],
+      s3CarrierSolved: [],
+      s3PipelineOrder: [2, 0, 4, 1, 3],
+      s3PipelineSolved: false,
+      s4SimsExplored: { popup: true, scan: false, shadow: false, ar: false },
+      s4QuizSolved: [],
+      s5Diagnosed: {}
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let currentBookView = `exterior`;
+    let currentHanziEra = 0;
+    let arScanned = false;
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* ignore sandbox persistence error */
+      }
+    }
+
+    function computeProgress() {
+      const s1Done = appState.s1Solved.length === STAGE1_QUESTIONS.length;
+      const s2Done = appState.s2KnotCompleted && appState.s2HanziSolved.length === STAGE2_HANZI.length;
+      const s3Done = appState.s3CarrierSolved.length === STAGE3_CARRIER_QUIZ.length && appState.s3PipelineSolved;
+      const s4Done = appState.s4QuizSolved.length === STAGE4_CURATOR_QUIZ.length;
+      const s5Count = Object.keys(appState.s5Diagnosed).filter(function(k) {
+        return appState.s5Diagnosed[k] === true;
+      }).length;
+      const s5Done = s5Count === STAGE5_CASES.length;
+
+      const clearedArr = [s1Done, s2Done, s3Done, s4Done, s5Done];
+      const clearedCount = clearedArr.filter(Boolean).length;
+
+      const score =
+        appState.s1Solved.length * 10 +
+        (appState.s2KnotCompleted ? 10 : 0) +
+        appState.s2HanziSolved.length * 10 +
+        appState.s3CarrierSolved.length * 10 +
+        (appState.s3PipelineSolved ? 20 : 0) +
+        appState.s4QuizSolved.length * 10 +
+        s5Count * 10;
+
+      return { s1Done, s2Done, s3Done, s4Done, s5Done, s5Count, clearedArr, clearedCount, score };
+    }
+
+    function updatePassportUI() {
+      const p = computeProgress();
+
+      const elCleared = document.getElementById(`metric-cleared`);
+      const elScore = document.getElementById(`metric-score`);
+      const elRank = document.getElementById(`metric-rank`);
+      const elRankHint = document.getElementById(`metric-rank-hint`);
+      const elStatusBadge = document.getElementById(`passport-status-badge`);
+      const elBar = document.getElementById(`overall-progressbar`);
+      const elFill = document.getElementById(`overall-progress-fill`);
+
+      if (elCleared) elCleared.textContent = String(p.clearedCount);
+      if (elScore) elScore.textContent = String(p.score);
+      if (elBar) elBar.setAttribute(`aria-valuenow`, String(p.clearedCount));
+      if (elFill) elFill.style.width = `${(p.clearedCount / 5) * 100}%`;
+
+      let rank = `見習愛書人`;
+      let hint = `完成第 1 關即可晉級`;
+      if (p.clearedCount === 1) { rank = `圖書見習員`; hint = `已掌握書籍構造！繼續探索文字起源`; }
+      else if (p.clearedCount === 2) { rank = `文字考古家`; hint = `文字密碼解鎖，前往造紙印刷工廠`; }
+      else if (p.clearedCount === 3) { rank = `製書工藝師`; hint = `完成一本書的誕生！去看看未來的書`; }
+      else if (p.clearedCount === 4) { rank = `閱讀領航員`; hint = `就差最後一關圖書醫院的檢定！`; }
+      else if (p.clearedCount === 5) { rank = `圖書 DNA 大師`; hint = `五關全破！你是圖書館最棒的愛書守護神`; }
+
+      if (elRank) elRank.textContent = rank;
+      if (elRankHint) elRankHint.textContent = hint;
+
+      if (elStatusBadge) {
+        if (p.clearedCount === 5) {
+          elStatusBadge.textContent = `五關全數通關！`;
+          elStatusBadge.className = `stamp stamp-cleared`;
+        } else {
+          elStatusBadge.textContent = `探險進度 ${p.clearedCount} / 5`;
+          elStatusBadge.className = `stamp stamp-accent`;
+        }
+      }
+
+      const stageNames = [`結構解剖員`, `文字考古家`, `製書工藝師`, `未來領航員`, `愛書守護神`];
+      for (let i = 0; i < 5; i++) {
+        const idx = i + 1;
+        const navPill = document.getElementById(`nav-stage-${idx}`);
+        const navBadge = document.getElementById(`nav-badge-${idx}`);
+        const slot = document.getElementById(`cert-slot-${idx}`);
+        const slotState = document.getElementById(`cert-state-${idx}`);
+        if (navPill) navPill.classList.toggle(`is-cleared`, p.clearedArr[i]);
+        if (navBadge) navBadge.textContent = p.clearedArr[i] ? `已通關` : `待挑戰`;
+        if (slot) slot.classList.toggle(`is-earned`, p.clearedArr[i]);
+        if (slotState) slotState.textContent = p.clearedArr[i] ? `已點亮印章` : `尚未取得`;
+      }
+
+      const b1 = document.getElementById(`stage1-clear-badge`);
+      if (b1) {
+        b1.textContent = p.s1Done ? `已通關・結構解剖員` : `進度 ${appState.s1Solved.length} / ${STAGE1_QUESTIONS.length} 題`;
+        b1.className = p.s1Done ? `stamp stamp-cleared` : `stamp stamp-accent`;
+      }
+
+      const b2 = document.getElementById(`stage2-clear-badge`);
+      if (b2) {
+        b2.textContent = p.s2Done ? `已通關・文字考古家` : `待完成結繩與 4 字解碼`;
+        b2.className = p.s2Done ? `stamp stamp-cleared` : `stamp stamp-accent`;
+      }
+
+      const b3 = document.getElementById(`stage3-clear-badge`);
+      if (b3) {
+        b3.textContent = p.s3Done ? `已通關・製書工藝師` : `待完成載體與工序挑戰`;
+        b3.className = p.s3Done ? `stamp stamp-cleared` : `stamp stamp-accent`;
+      }
+
+      const b4 = document.getElementById(`stage4-clear-badge`);
+      if (b4) {
+        b4.textContent = p.s4Done ? `已通關・未來領航員` : `推薦進度 ${appState.s4QuizSolved.length} / ${STAGE4_CURATOR_QUIZ.length}`;
+        b4.className = p.s4Done ? `stamp stamp-cleared` : `stamp stamp-accent`;
+      }
+
+      const b5 = document.getElementById(`stage5-clear-badge`);
+      if (b5) {
+        b5.textContent = p.s5Done ? `已通關・愛書守護神` : `診斷進度 ${p.s5Count} / ${STAGE5_CASES.length}`;
+        b5.className = p.s5Done ? `stamp stamp-cleared` : `stamp stamp-accent`;
+      }
+
+      const certSummary = document.getElementById(`cert-summary-text`);
+      if (certSummary) {
+        if (p.clearedCount === 5) {
+          certSummary.innerHTML = `恭喜你！你已完成全部五個關卡，累積 <span class="highlight-flood">${p.score} 分</span>，正式成為<strong>「圖書 DNA 大師」</strong>！歡迎下載你的通關證書留念。`;
+        } else {
+          certSummary.textContent = `目前已完成 ${p.clearedCount} / 5 個關卡（累積 ${p.score} 分）。完成所有關卡後，下方五枚愛書探險印章將全部點亮！`;
+        }
+      }
+    }
+
+    /* ==========================================================
+       STAGE 1: BOOK ANATOMY & MATCHING
+       ========================================================== */
+    function setBookView(view) {
+      currentBookView = view;
+      const extSvg = document.getElementById(`svg-book-exterior`);
+      const intSvg = document.getElementById(`svg-book-interior`);
+      const btnExt = document.getElementById(`btn-book-exterior`);
+      const btnInt = document.getElementById(`btn-book-interior`);
+
+      if (extSvg) extSvg.style.display = view === `exterior` ? `block` : `none`;
+      if (intSvg) intSvg.style.display = view === `interior` ? `block` : `none`;
+
+      if (btnExt) {
+        btnExt.className = view === `exterior` ? `btn btn-primary` : `btn btn-ghost`;
+      }
+      if (btnInt) {
+        btnInt.className = view === `interior` ? `btn btn-primary` : `btn btn-ghost`;
+      }
+    }
+
+    function inspectBookPart(partId) {
+      const info = BOOK_PARTS[partId];
+      if (!info) return;
+
+      if (info.view !== currentBookView) {
+        setBookView(info.view);
+      }
+
+      const allHotspots = document.querySelectorAll(`.hotspot-group`);
+      allHotspots.forEach(function(el) {
+        el.classList.toggle(`is-active`, el.id === `hs-${partId}`);
+      });
+
+      const allPills = document.querySelectorAll(`.part-pill`);
+      allPills.forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.getAttribute(`data-part`) === partId);
+      });
+
+      const titleEl = document.getElementById(`inspect-title`);
+      const descEl = document.getElementById(`inspect-desc`);
+      const tagEl = document.querySelector(`#book-part-inspector .mono-code`);
+      if (tagEl) tagEl.textContent = `DNA 檔案 // ${info.title.split(`（`)[0]}`;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+    }
+
+    function renderStage1Quiz() {
+      const qIdx = appState.s1CurrentQ;
+      const q = STAGE1_QUESTIONS[qIdx];
+      if (!q) return;
+
+      const counterEl = document.getElementById(`s1-q-counter`);
+      const promptEl = document.getElementById(`s1-q-prompt`);
+      const choicesEl = document.getElementById(`s1-choices`);
+      const fbEl = document.getElementById(`s1-feedback`);
+
+      if (counterEl) counterEl.textContent = `第 ${qIdx + 1} / ${STAGE1_QUESTIONS.length} 題`;
+      if (promptEl) promptEl.textContent = q.prompt;
+
+      const isAlreadySolved = appState.s1Solved.includes(qIdx);
+
+      if (choicesEl) {
+        choicesEl.innerHTML = ``;
+        q.options.forEach(function(optId) {
+          const part = BOOK_PARTS[optId];
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `choice-btn`;
+          if (isAlreadySolved && optId === q.answer) {
+            btn.classList.add(`is-correct`);
+          }
+          btn.textContent = part ? part.title.split(`（`)[0] : optId;
+          btn.onclick = function() { answerStage1(optId, btn); };
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      if (fbEl) {
+        if (isAlreadySolved) {
+          fbEl.className = `feedback-box is-success`;
+          fbEl.textContent = q.explain;
+        } else {
+          fbEl.className = `feedback-box`;
+          fbEl.textContent = `請選出正確的圖書部位（目前已完成 ${appState.s1Solved.length} / ${STAGE1_QUESTIONS.length} 題）。`;
+        }
+      }
+    }
+
+    async function answerStage1(selectedId, btnEl) {
+      const qIdx = appState.s1CurrentQ;
+      const q = STAGE1_QUESTIONS[qIdx];
+      const fbEl = document.getElementById(`s1-feedback`);
+      const allBtns = document.querySelectorAll(`#s1-choices .choice-btn`);
+
+      inspectBookPart(selectedId);
+
+      allBtns.forEach(function(b) {
+        b.classList.remove(`is-wrong`);
+      });
+
+      if (selectedId === q.answer) {
+        if (btnEl) btnEl.classList.add(`is-correct`);
+        if (!appState.s1Solved.includes(qIdx)) {
+          appState.s1Solved.push(qIdx);
+        }
+        if (fbEl) {
+          fbEl.className = `feedback-box is-success`;
+          fbEl.textContent = q.explain;
+        }
+        updatePassportUI();
+        await persistState();
+      } else {
+        if (btnEl) btnEl.classList.add(`is-wrong`);
+        if (fbEl) {
+          fbEl.className = `feedback-box is-error`;
+          fbEl.textContent = `還差一點點！這個部位是「${BOOK_PARTS[selectedId].title.split(`（`)[0]}」，請看看左側的介紹再試一次！`;
+        }
+      }
+    }
+
+    function prevS1Question() {
+      appState.s1CurrentQ = (appState.s1CurrentQ - 1 + STAGE1_QUESTIONS.length) % STAGE1_QUESTIONS.length;
+      renderStage1Quiz();
+      persistState();
+    }
+
+    function nextS1Question() {
+      appState.s1CurrentQ = (appState.s1CurrentQ + 1) % STAGE1_QUESTIONS.length;
+      renderStage1Quiz();
+      persistState();
+    }
+
+    /* ==========================================================
+       STAGE 2: KNOT TYING & HANZI EVOLUTION
+       ========================================================== */
+    function renderKnots() {
+      const line = document.getElementById(`rope-line`);
+      const summary = document.getElementById(`rope-summary`);
+      const fb = document.getElementById(`knot-feedback`);
+      if (!line) return;
+
+      line.innerHTML = `<div class="rope-cord"></div>`;
+      if (appState.s2Knots.length === 0) {
+        const hint = document.createElement(`span`);
+        hint.className = `prose-note`;
+        hint.style.background = `var(--surface-container)`;
+        hint.style.padding = `0 var(--space-xs)`;
+        hint.style.zIndex = `1`;
+        hint.textContent = `繩子還是空的，點擊下方按鈕打結…`;
+        line.appendChild(hint);
+      } else {
+        appState.s2Knots.forEach(function(type) {
+          const node = document.createElement(`span`);
+          node.className = type === `big` ? `knot-node knot-big` : `knot-node knot-small`;
+          node.textContent = type === `big` ? `大` : `小`;
+          node.setAttribute(`aria-label`, type === `big` ? `大結` : `小結`);
+          line.appendChild(node);
+        });
+      }
+
+      const bigCount = appState.s2Knots.filter(function(k) { return k === `big`; }).length;
+      const smallCount = appState.s2Knots.filter(function(k) { return k === `small`; }).length;
+
+      if (summary) summary.textContent = `目前繩結：大結 ${bigCount} 個、小結 ${smallCount} 個`;
+
+      if (bigCount === 2 && smallCount === 3) {
+        appState.s2KnotCompleted = true;
+      }
+
+      if (fb) {
+        if (appState.s2KnotCompleted) {
+          fb.className = `feedback-box is-success`;
+          fb.textContent = `達成記事體驗！你看，繩結雖然能記住「2 與 3」的數量，但如果過了半年，別人看得出這代表「2 頭鹿」還是「2 場會議」嗎？這就是人類發明文字的原因！`;
+        } else {
+          fb.className = `feedback-box`;
+          fb.textContent = `目標：試著打出「2 個大結」與「3 個小結」（目前大結 ${bigCount}、小結 ${smallCount}）。`;
+        }
+      }
+    }
+
+    async function addKnot(type) {
+      if (appState.s2Knots.length >= 12) return;
+      appState.s2Knots.push(type);
+      renderKnots();
+      updatePassportUI();
+      await persistState();
+    }
+
+    async function clearKnots() {
+      appState.s2Knots = [];
+      renderKnots();
+      await persistState();
+    }
+
+    function setHanziEra(val) {
+      currentHanziEra = parseInt(val, 10) || 0;
+      const label = document.getElementById(`era-label`);
+      const names = [`甲骨文（商代・圖畫象形）`, `小篆（秦代・線條規整）`, `楷書（現代・方正通行）`];
+      if (label) label.textContent = names[currentHanziEra] || names[0];
+      renderHanziGrid();
+    }
+
+    function renderHanziGrid() {
+      const grid = document.getElementById(`hanzi-quiz-grid`);
+      const countEl = document.getElementById(`s2-solved-count`);
+      if (countEl) countEl.textContent = `已解碼 ${appState.s2HanziSolved.length} / ${STAGE2_HANZI.length} 字`;
+      if (!grid) return;
+
+      grid.innerHTML = ``;
+      STAGE2_HANZI.forEach(function(item) {
+        const isSolved = appState.s2HanziSolved.includes(item.id);
+        const card = document.createElement(`div`);
+        card.className = `hanzi-card` + (isSolved ? ` is-solved` : ``);
+
+        const glyphBox = document.createElement(`div`);
+        glyphBox.className = `hanzi-glyph-box`;
+        glyphBox.innerHTML = `<svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true">${item.paths[currentHanziEra]}</svg>`;
+
+        const hint = document.createElement(`div`);
+        hint.className = `prose-note`;
+        hint.style.fontSize = `0.85rem`;
+        hint.textContent = `線索：${item.meaning}`;
+
+        const btnRow = document.createElement(`div`);
+        btnRow.style.display = `flex`;
+        btnRow.style.gap = `var(--space-xs)`;
+        btnRow.style.flexWrap = `wrap`;
+
+        item.choices.forEach(function(ch) {
+          const b = document.createElement(`button`);
+          b.type = `button`;
+          b.className = `choice-btn`;
+          b.style.flex = `1 1 0`;
+          b.style.justifyContent = `center`;
+          b.style.fontWeight = `900`;
+          if (isSolved && ch === item.answer) {
+            b.classList.add(`is-correct`);
+          }
+          b.textContent = ch;
+          b.onclick = function() { answerHanzi(item.id, ch, b); };
+          btnRow.appendChild(b);
+        });
+
+        card.appendChild(glyphBox);
+        card.appendChild(hint);
+        card.appendChild(btnRow);
+        grid.appendChild(card);
+      });
+    }
+
+    async function answerHanzi(id, choice, btnEl) {
+      const item = STAGE2_HANZI.find(function(x) { return x.id === id; });
+      if (!item) return;
+
+      if (choice === item.answer) {
+        if (!appState.s2HanziSolved.includes(id)) {
+          appState.s2HanziSolved.push(id);
+        }
+        renderHanziGrid();
+        updatePassportUI();
+        await persistState();
+      } else {
+        if (btnEl) {
+          btnEl.classList.add(`is-wrong`);
+          btnEl.textContent = `${choice} ✗`;
+        }
+      }
+    }
+
+    /* ==========================================================
+       STAGE 3: CARRIERS & MODERN BOOK PIPELINE
+       ========================================================== */
+    function renderStage3Carriers() {
+      const container = document.getElementById(`s3-carrier-quiz`);
+      const countEl = document.getElementById(`s3-carrier-count`);
+      if (countEl) countEl.textContent = `${appState.s3CarrierSolved.length} / ${STAGE3_CARRIER_QUIZ.length} 題`;
+      if (!container) return;
+
+      container.innerHTML = ``;
+      STAGE3_CARRIER_QUIZ.forEach(function(q, qIndex) {
+        const solved = appState.s3CarrierSolved.includes(qIndex);
+        const box = document.createElement(`div`);
+        box.style.marginBottom = `var(--space-md)`;
+        box.style.paddingBottom = `var(--space-md)`;
+        box.style.borderBottom = qIndex < STAGE3_CARRIER_QUIZ.length - 1 ? `1px dashed var(--outline-variant)` : `none`;
+
+        const p = document.createElement(`p`);
+        p.style.fontWeight = `700`;
+        p.style.margin = `0 0 var(--space-sm) 0`;
+        p.textContent = `Q${qIndex + 1}. ${q.prompt}`;
+
+        const row = document.createElement(`div`);
+        row.className = `choice-grid`;
+
+        const fb = document.createElement(`div`);
+        fb.className = solved ? `feedback-box is-success` : `prose-note`;
+        fb.style.marginTop = `var(--space-xs)`;
+        fb.textContent = solved ? q.explain : ``;
+
+        q.options.forEach(function(opt, optIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `choice-btn`;
+          if (solved && optIdx === q.answer) btn.classList.add(`is-correct`);
+          btn.textContent = opt;
+          btn.onclick = async function() {
+            if (optIdx === q.answer) {
+              if (!appState.s3CarrierSolved.includes(qIndex)) {
+                appState.s3CarrierSolved.push(qIndex);
+              }
+              renderStage3Carriers();
+              updatePassportUI();
+              await persistState();
+            } else {
+              btn.classList.add(`is-wrong`);
+              fb.className = `feedback-box is-error`;
+              fb.textContent = `再對照上方載體圖譜想一想喔！`;
+            }
+          };
+          row.appendChild(btn);
+        });
+
+        box.appendChild(p);
+        box.appendChild(row);
+        box.appendChild(fb);
+        container.appendChild(box);
+      });
+    }
+
+    function renderPipeline() {
+      const list = document.getElementById(`pipeline-list`);
+      const status = document.getElementById(`s3-order-status`);
+      const fb = document.getElementById(`s3-pipeline-feedback`);
+
+      if (status) {
+        status.textContent = appState.s3PipelineSolved ? `生產線完成！` : `待組裝`;
+      }
+      if (!list) return;
+
+      list.innerHTML = ``;
+      appState.s3PipelineOrder.forEach(function(stepId, pos) {
+        const step = STAGE3_PIPELINE_STEPS[stepId];
+        if (!step) return;
+        const li = document.createElement(`li`);
+        li.className = `pipeline-item`;
+
+        const textWrap = document.createElement(`div`);
+        const title = document.createElement(`strong`);
+        title.textContent = step.title.replace(/^\d+\.\s*/, `步驟 ${pos + 1}：`);
+        const desc = document.createElement(`div`);
+        desc.className = `prose-note`;
+        desc.style.fontSize = `0.85rem`;
+        desc.textContent = step.desc;
+        textWrap.appendChild(title);
+        textWrap.appendChild(desc);
+
+        const ctrls = document.createElement(`div`);
+        ctrls.className = `pipeline-controls`;
+
+        const upBtn = document.createElement(`button`);
+        upBtn.type = `button`;
+        upBtn.className = `icon-btn`;
+        upBtn.textContent = `↑`;
+        upBtn.setAttribute(`aria-label`, `將「${step.desc}」往上移`);
+        upBtn.disabled = pos === 0;
+        upBtn.onclick = function() { movePipelineStep(pos, -1); };
+
+        const downBtn = document.createElement(`button`);
+        downBtn.type = `button`;
+        downBtn.className = `icon-btn`;
+        downBtn.textContent = `↓`;
+        downBtn.setAttribute(`aria-label`, `將「${step.desc}」往下移`);
+        downBtn.disabled = pos === appState.s3PipelineOrder.length - 1;
+        downBtn.onclick = function() { movePipelineStep(pos, 1); };
+
+        ctrls.appendChild(upBtn);
+        ctrls.appendChild(downBtn);
+        li.appendChild(textWrap);
+        li.appendChild(ctrls);
+        list.appendChild(li);
+      });
+
+      if (fb && appState.s3PipelineSolved) {
+        fb.className = `feedback-box is-success`;
+        fb.textContent = `生產線完美運轉！一本現代書就是這樣經過作者創作 → 編輯校對 → 排版設計 → 印刷 → 裝訂才誕生的！`;
+      }
+    }
+
+    async function movePipelineStep(pos, delta) {
+      const target = pos + delta;
+      if (target < 0 || target >= appState.s3PipelineOrder.length) return;
+      const arr = appState.s3PipelineOrder;
+      const tmp = arr[pos];
+      arr[pos] = arr[target];
+      arr[target] = tmp;
+      renderPipeline();
+      await persistState();
+    }
+
+    async function shufflePipeline() {
+      appState.s3PipelineOrder = [3, 1, 4, 0, 2];
+      appState.s3PipelineSolved = false;
+      const fb = document.getElementById(`s3-pipeline-feedback`);
+      if (fb) {
+        fb.className = `feedback-box`;
+        fb.textContent = `已打亂順序，請重新排好後按下「啟動印刷裝訂機」。`;
+      }
+      renderPipeline();
+      updatePassportUI();
+      await persistState();
+    }
+
+    async function checkPipelineOrder() {
+      const fb = document.getElementById(`s3-pipeline-feedback`);
+      const isCorrect = appState.s3PipelineOrder.every(function(val, idx) {
+        return val === idx;
+      });
+      if (isCorrect) {
+        appState.s3PipelineSolved = true;
+        renderPipeline();
+        updatePassportUI();
+        await persistState();
+      } else {
+        if (fb) {
+          fb.className = `feedback-box is-error`;
+          fb.textContent = `機器卡紙了！提示正確順序：創作構思 → 編輯校對 → 美術排版 → 製版印刷 → 摺頁裝訂，再調整看看！`;
+        }
+      }
+    }
+
+    /* ==========================================================
+       STAGE 4: INTERACTIVE BOOKS & CURATOR QUIZ
+       ========================================================== */
+    function switchBookSim(type) {
+      const types = [`popup`, `scan`, `shadow`, `ar`];
+      types.forEach(function(t) {
+        const panel = document.getElementById(`sim-panel-${t}`);
+        const tab = document.getElementById(`tab-sim-${t}`);
+        if (panel) panel.style.display = t === type ? `grid` : `none`;
+        if (tab) tab.className = t === type ? `btn btn-primary` : `btn btn-ghost`;
+      });
+      appState.s4SimsExplored[type] = true;
+      persistState();
+    }
+
+    function updatePopupSim(val) {
+      const v = parseInt(val, 10) || 0;
+      const label = document.getElementById(`val-popup`);
+      const group = document.getElementById(`popup-castle-group`);
+      if (label) label.textContent = `${Math.round((v / 100) * 180)}°`;
+      if (group) {
+        const sy = 0.1 + (v / 100) * 0.95;
+        group.setAttribute(`transform`, `translate(180,142) scale(1, ${sy.toFixed(2)}) translate(-180,-142)`);
+      }
+    }
+
+    function updateScanSim(val) {
+      const v = parseInt(val, 10) || 0;
+      const label = document.getElementById(`val-scan`);
+      const grating = document.getElementById(`scan-grating`);
+      const wingA = document.getElementById(`scan-wing-a`);
+      const wingB = document.getElementById(`scan-wing-b`);
+      if (label) label.textContent = `${v} px`;
+      if (grating) grating.setAttribute(`transform`, `translate(${v}, 0)`);
+      const phase = Math.abs(v) % 16 > 7;
+      if (wingA) wingA.setAttribute(`opacity`, phase ? `0.2` : `1`);
+      if (wingB) wingB.setAttribute(`opacity`, phase ? `1` : `0.2`);
+    }
+
+    function updateShadowSim(val) {
+      const v = parseInt(val, 10) || 0;
+      const label = document.getElementById(`val-shadow`);
+      const dot = document.getElementById(`flashlight-dot`);
+      const cone = document.getElementById(`shadow-cone`);
+      const cast = document.getElementById(`shadow-cast`);
+      const fx = 45 + (v / 100) * 270;
+      const castX = 240 - (v / 100) * 120;
+      if (label) label.textContent = v < 35 ? `靠左投影` : (v > 65 ? `靠右投影` : `中央聚焦`);
+      if (dot) dot.setAttribute(`cx`, String(fx));
+      if (cone) cone.setAttribute(`points`, `${fx},155 ${castX - 95},20 ${castX + 95},20`);
+      if (cast) cast.setAttribute(`transform`, `translate(${castX.toFixed(1)}, 86) scale(1.35)`);
+    }
+
+    function toggleArScan() {
+      arScanned = !arScanned;
+      const holo = document.getElementById(`ar-hologram`);
+      const btn = document.getElementById(`btn-ar-scan`);
+      const txt = document.getElementById(`ar-status-text`);
+      if (holo) holo.style.display = arScanned ? `block` : `none`;
+      if (btn) btn.textContent = arScanned ? `關閉 AR 鏡頭` : `啟動平板 AR 掃描鏡頭`;
+      if (txt) txt.textContent = arScanned ? `狀態：已辨識書頁・顯示 3D 土星模型！` : `狀態：等待掃描書頁…`;
+    }
+
+    function renderStage4Quiz() {
+      const list = document.getElementById(`s4-quiz-list`);
+      const counter = document.getElementById(`s4-q-counter`);
+      if (counter) counter.textContent = `${appState.s4QuizSolved.length} / ${STAGE4_CURATOR_QUIZ.length} 位讀者`;
+      if (!list) return;
+
+      list.innerHTML = ``;
+      STAGE4_CURATOR_QUIZ.forEach(function(q, qIdx) {
+        const solved = appState.s4QuizSolved.includes(qIdx);
+        const card = document.createElement(`div`);
+        card.className = `patient-card` + (solved ? ` is-ok` : ``);
+
+        const p = document.createElement(`p`);
+        p.style.fontWeight = `700`;
+        p.style.margin = `0`;
+        p.textContent = q.prompt;
+
+        const grid = document.createElement(`div`);
+        grid.className = `choice-grid`;
+
+        const fb = document.createElement(`div`);
+        fb.className = solved ? `feedback-box is-success` : `prose-note`;
+        fb.textContent = solved ? q.explain : ``;
+
+        q.options.forEach(function(opt) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `choice-btn`;
+          if (solved && opt.id === q.answer) btn.classList.add(`is-correct`);
+          btn.textContent = opt.label;
+          btn.onclick = async function() {
+            if (opt.id === q.answer) {
+              if (!appState.s4QuizSolved.includes(qIdx)) {
+                appState.s4QuizSolved.push(qIdx);
+              }
+              renderStage4Quiz();
+              updatePassportUI();
+              await persistState();
+            } else {
+              btn.classList.add(`is-wrong`);
+              fb.textContent = `這位讀者的需求好像不太一樣，可以切回左側模擬器試玩看看！`;
+            }
+          };
+          grid.appendChild(btn);
+        });
+
+        card.appendChild(p);
+        card.appendChild(grid);
+        card.appendChild(fb);
+        list.appendChild(card);
+      });
+    }
+
+    /* ==========================================================
+       STAGE 5: BOOK HOSPITAL DIAGNOSIS
+       ========================================================== */
+    function renderStage5() {
+      const grid = document.getElementById(`stage5-hospital-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = ``;
+      STAGE5_CASES.forEach(function(item) {
+        const solved = appState.s5Diagnosed[item.id] === true;
+        const card = document.createElement(`article`);
+        card.className = `patient-card` + (solved ? (item.correct === `ok` ? ` is-ok` : ` is-warn`) : ``);
+
+        const tag = document.createElement(`span`);
+        tag.className = `stamp` + (solved ? ` stamp-cleared` : ``);
+        tag.textContent = solved ? `${item.title} // 已診斷` : item.title;
+
+        const desc = document.createElement(`p`);
+        desc.style.margin = `0`;
+        desc.style.fontWeight = `600`;
+        desc.textContent = item.scenario;
+
+        const actions = document.createElement(`div`);
+        actions.style.display = `flex`;
+        actions.style.gap = `var(--space-sm)`;
+        actions.style.flexWrap = `wrap`;
+
+        const btnOk = document.createElement(`button`);
+        btnOk.type = `button`;
+        btnOk.className = `choice-btn` + (solved && item.correct === `ok` ? ` is-correct` : ``);
+        btnOk.style.flex = `1 1 110px`;
+        btnOk.style.justifyContent = `center`;
+        btnOk.textContent = `O 愛書好行為`;
+
+        const btnNg = document.createElement(`button`);
+        btnNg.type = `button`;
+        btnNg.className = `choice-btn` + (solved && item.correct === `ng` ? ` is-correct` : ``);
+        btnNg.style.flex = `1 1 110px`;
+        btnNg.style.justifyContent = `center`;
+        btnNg.textContent = `X 傷書 NG 行為`;
+
+        const fb = document.createElement(`div`);
+        fb.className = `feedback-box`;
+        if (solved) {
+          fb.classList.add(`is-success`);
+          fb.textContent = item.explain;
+        } else {
+          fb.textContent = `請點擊上方按鈕，為這個閱讀習慣開立圖書診斷！`;
+        }
+
+        btnOk.onclick = function() { diagnoseCase(item.id, `ok`, fb, btnOk); };
+        btnNg.onclick = function() { diagnoseCase(item.id, `ng`, fb, btnNg); };
+
+        actions.appendChild(btnOk);
+        actions.appendChild(btnNg);
+        card.appendChild(tag);
+        card.appendChild(desc);
+        card.appendChild(actions);
+        card.appendChild(fb);
+        grid.appendChild(card);
+      });
+    }
+
+    async function diagnoseCase(id, pick, fbEl, btnEl) {
+      const item = STAGE5_CASES.find(function(c) { return c.id === id; });
+      if (!item) return;
+
+      if (pick === item.correct) {
+        appState.s5Diagnosed[id] = true;
+        renderStage5();
+        updatePassportUI();
+        await persistState();
+      } else {
+        if (btnEl) btnEl.classList.add(`is-wrong`);
+        if (fbEl) {
+          fbEl.className = `feedback-box is-error`;
+          fbEl.textContent = `再仔細想想喔！這樣對紙張、書背裝訂或下一位借書的讀者好嗎？`;
+        }
+      }
+    }
+
+    /* ==========================================================
+       PASSPORT ACTIONS: RESET & EXPORT
+       ========================================================== */
+    async function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `再按一次確認重設`;
+        btn.className = `btn btn-primary`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `重設闖關進度`;
+            btn.className = `btn btn-ghost`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      const s = btn.querySelector(`span`);
+      if (s) s.textContent = `重設闖關進度`;
+      btn.className = `btn btn-ghost`;
+
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      arScanned = false;
+      const holo = document.getElementById(`ar-hologram`);
+      const arBtn = document.getElementById(`btn-ar-scan`);
+      const arTxt = document.getElementById(`ar-status-text`);
+      if (holo) holo.style.display = `none`;
+      if (arBtn) arBtn.textContent = `啟動平板 AR 掃描鏡頭`;
+      if (arTxt) arTxt.textContent = `狀態：等待掃描書頁…`;
+      const eraSlider = document.getElementById(`era-slider`);
+      if (eraSlider) { eraSlider.value = `0`; setHanziEra(`0`); }
+      const popSlider = document.getElementById(`slider-popup`);
+      if (popSlider) { popSlider.value = `15`; updatePopupSim(`15`); }
+      const scanSlider = document.getElementById(`slider-scan`);
+      if (scanSlider) { scanSlider.value = `0`; updateScanSim(`0`); }
+      const shadowSlider = document.getElementById(`slider-shadow`);
+      if (shadowSlider) { shadowSlider.value = `20`; updateShadowSim(`20`); }
+      switchBookSim(`popup`);
+      renderAll();
+      await persistState();
+    }
+
+    function exportPassport() {
+      const p = computeProgress();
+      const lines = [
+        `============================================`,
+        `解密圖書 DNA：五關愛書探險 — 學習護照紀錄`,
+        `============================================`,
+        `總通關數：${p.clearedCount} / 5 關`,
+        `累積探索積分：${p.score} 分`,
+        `愛書稱號：${p.clearedCount === 5 ? `圖書 DNA 大師` : `愛書探險家`}`,
+        ``,
+        `[各關卡集章狀態]`,
+        `1. 第一關・圖書結構與功能（結構解剖員）：${p.s1Done ? `已通關` : `進行中`}`,
+        `2. 第二關・遠古記事與文字（文字考古家）：${p.s2Done ? `已通關` : `進行中`}`,
+        `3. 第三關・造紙印刷與製書（製書工藝師）：${p.s3Done ? `已通關` : `進行中`}`,
+        `4. 第四關・進化與互動書籍（未來領航員）：${p.s4Done ? `已通關` : `進行中`}`,
+        `5. 第五關・愛書態度與實踐（愛書守護神）：${p.s5Done ? `已通關` : `進行中`}`,
+        ``,
+        `愛書小叮嚀：書籤代替摺角、書水保持距離、輕推書旁再取書，讓好書陪伴更多人！`
+      ];
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join(`\n`),
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `book-dna-quest-passport.txt`
+        });
+      }
+    }
+
+    /* ==========================================================
+       INIT & RESTORE
+       ========================================================== */
+    function renderAll() {
+      inspectBookPart(`cover`);
+      renderStage1Quiz();
+      renderKnots();
+      renderHanziGrid();
+      renderStage3Carriers();
+      renderPipeline();
+      renderStage4Quiz();
+      renderStage5();
+      updatePassportUI();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+          }
+        }
+      } catch (err) {
+        /* fallback to default state */
+      }
+
+      renderAll();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
